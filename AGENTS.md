@@ -90,7 +90,7 @@
 ├── output/            # 輸出：我自己寫、發出去的東西，不是筆記，不當題庫
 │   ├── posts/         # 我發出去的貼文（企画、文案、照片）
 │   │   └── YYYYMMDD_主題/
-│   └── slides/        # 預留給之後可能做的簡報，目前是空的（只有 .gitkeep）
+│   └── slides/        # 簡報大綱（epNN_主題.md）；irodori_textbook/ 放教材 PDF，只留本機（.gitignore）
 └── review/            # 複習與回饋：AI 追加的紀錄
     ├── review-log.md  # 複習紀錄（AI 在複習後追加）
     └── mistakes.md    # 錯誤日誌（AI 在改句後追加）
@@ -143,6 +143,12 @@
 - 不是筆記，**不進複習題庫**
 - 資料夾與檔案格式以 `output/posts/.claude/skills/posts-format/SKILL.md` 為準，新增、改名、檢查時照那份做，規則不在這裡重複
 - 照片要去路人或調光時，照 `.claude/skills/gemini-photo-edit/SKILL.md` 做（用 `scripts/gemini_edit.py`）：原圖留在 `materials/`，加工結果經我確認才放進 `photos/`。Python 環境是專案根目錄的 `.venv/`（不進 git，依 `scripts/requirements.txt` 建立）
+
+### `output/slides/`
+
+- 上課用的簡報大綱，一集一個檔
+- **不進複習題庫**
+- 檔名、大綱格式、和 artifacts 簡報的對應方式以 `output/slides/.claude/skills/slides-format/SKILL.md` 為準，規則不在這裡重複
 
 ### `input/patterns.md`
 
