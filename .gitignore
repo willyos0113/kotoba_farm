@@ -36,3 +36,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# irodori textbook PDFs (Japan Foundation material, keep local only)
+output/slides/irodori_textbook/
