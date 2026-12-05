@@ -121,7 +121,7 @@ review/mistakes.md 累積後，Claude 會點出個人 pattern，回頭影響之�
 ├── output/            # 輸出：我自己寫、發出去的東西
 │   ├── posts/         # 我發出去的貼文（企画、文案、照片）
 │   │   └── YYYYMMDD_主題/
-│   └── slides/        # 預留給之後可能做的簡報（目前是空的）
+│   └── slides/        # 簡報大綱（epNN_主題.md）；教材 PDF 只留本機
 └── review/            # 複習與回饋：AI 追加的紀錄
     ├── review-log.md  # 複習紀錄
     └── mistakes.md    # 錯誤日誌
