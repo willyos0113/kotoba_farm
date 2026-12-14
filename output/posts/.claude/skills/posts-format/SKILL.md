@@ -10,7 +10,7 @@ description: 統一 posts/ 下的資料夾與 Markdown 檔案格式。新增、�
 - 這份規範本身（說明文）用繁體中文，因為是 meta 層級的規則。
 - **posts/ 底下的 Markdown 檔案，全部用日文寫（包含 `#`（H1））**：標題、表格欄位名稱、固定欄位、HTML 註解、狀態詞、內文都是日文。這是為了讓使用者在整理過程中也持續用日文，而且 H1 不再混用中文漢字，避免看起來分不清。
 - 角色用語用日文漢字：`企画`（不是繁體中文的「企劃」）、`文案`。H1 格式見「標題與資料夾同步」。H1 的角色用日文，但檔名用英文（見下一條）。
-- **檔名和子資料夾名稱用英文**，方便 git 忽略、腳本處理等作業：`plan.md`（企画）、`copy.md`（文案）、`discord.md`、`instagram-story.md`、`photos/`（写真）、`materials/`（素材）。檔名一律小寫、單字間用連字號。
+- **檔名和子資料夾名稱用英文**，方便 git 忽略、腳本處理等作業：`plan.md`（企画）、`copy.md`（文案）、`discord.md`、`instagram-story.md`、`photos/`（写真、Drive 端）、`materials/`（素材、Drive 端）。檔名一律小寫、單字間用連字號。
 - 主題資料夾也用英文 slug（見下方「結構」）。只有圖片檔名（`NN名稱.jpg`）仍然用日文。
 - 以前的主題（例：`20261016_terrazzo-floor`）的標題、欄位名稱、狀態詞已經改成日文版面，但內文裡中文寫的說明（查證內容、備註等）還沒翻。之後動到哪份，再順便改成日文（要先跟使用者說一聲）。
 
@@ -22,9 +22,19 @@ posts/
     plan.md          # 規劃：主題、讀者、起承轉合、查證、時程
     <平台>.md        # 成品，一個平台一個檔：discord.md
     copy.md          # 只留文案的主題（設計稿在別處，例如 Canva）用這個名字
+```
+
+媒體不進 repo，放 Google Drive，路徑與主題資料夾一一對應：
+
+```
+~/Library/CloudStorage/GoogleDrive-*/My Drive/2026_kotoba_farm/posts/
+  YYYYMMDD_主題/
     photos/          # 這個主題要用的完成圖片，編號從 01 開始
     materials/       # 拍攝時的原圖、加工前的材料（需要加工時才有，不放進成品）
 ```
+
+- repo 的 `.gitignore` 排除 `output/posts/*/photos/`、`output/posts/*/materials/`，不要在 repo 裡建這兩個資料夾來放檔案
+- 新增主題時，Drive 端用同名資料夾建立；改主題資料夾名時，Drive 端也要同步改名
 
 - 資料夾名稱格式：`YYYYMMDD_english-slug`，例：`20261016_terrazzo-floor`、`20261101_kaohsiung-trip`
   - slug 用意思通的英文，小寫、單字間用連字號；外來語還原成英文（テラゾー → terrazzo）
@@ -33,7 +43,7 @@ posts/
 - 主題是單純的名詞，**不加括號、引號或「」**
 - 平台檔名用英文平台名（`discord.md`、`instagram-story.md`），一眼看出發在哪裡
 - 一個主題不一定四種檔案都有：有企画的主題用 `plan.md` + `<平台>.md`；只有文案的主題只放 `copy.md`
-- 圖片放在該主題自己的 `photos/`，編號只在該主題內計算
+- 圖片放在 Drive 該主題自己的 `photos/`，編號只在該主題內計算
   - 檔名 `NN名稱.副檔名`，名稱用日文，不加空白（要分詞用底線），例：`01ノッチ店内.jpeg`、`01台湾グルメ三品.jpg`。同一個圖號有多個材料時，名稱要能區分（例：`01キチンキーウ全体.jpg`、`01キチンキーウ断面.jpg`）
   - 副檔名照原檔（`.jpg`、`.jpeg` 都有），不要為了統一而轉檔
   - 剛從手機匯入的 `IMG_xxxx.jpg` 是暫時狀態，用在文中之前先改成 `NN名稱`

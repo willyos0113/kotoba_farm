@@ -39,3 +39,7 @@ venv/
 
 # irodori textbook PDFs (Japan Foundation material, keep local only)
 output/slides/irodori_textbook/
+
+# Post media lives in Google Drive (2026_kotoba_farm/posts/<topic>/{photos,materials})
+output/posts/*/photos/
+output/posts/*/materials/

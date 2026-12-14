@@ -143,10 +143,11 @@
 
 ### `output/posts/`
 
-- 我自己發出去的貼文（Discord、Instagram story 等），一個主題一個資料夾，內含企画／文案／`photos/`
+- 我自己發出去的貼文（Discord、Instagram story 等），一個主題一個資料夾，內含企画／文案（只放文字；照片與素材放 Google Drive，見下一條）
 - 不是筆記，**不進複習題庫**
 - 資料夾與檔案格式以 `output/posts/.claude/skills/posts-format/SKILL.md` 為準，新增、改名、檢查時照那份做，規則不在這裡重複
-- 照片要去路人或調光時，照 `.claude/skills/gemini-photo-edit/SKILL.md` 做（用 `scripts/gemini_edit.py`）：原圖留在 `materials/`，加工結果經我確認才放進 `photos/`。Python 環境是專案根目錄的 `.venv/`（不進 git，依 `scripts/requirements.txt` 建立）
+- **媒體（圖片、影片）不進 repo**，放在 Google Drive：`~/Library/CloudStorage/GoogleDrive-*/My Drive/2026_kotoba_farm/posts/<主題資料夾>/{photos,materials}/`（資料夾名與 repo 的主題資料夾相同）。repo 只留文字；`output/posts/*/photos/`、`materials/` 已在 `.gitignore`。md 裡的 `🖼️ 図N：…(`檔名`)` 只寫檔名，去 Drive 對應主題的 `photos/` 找
+- 照片要去路人或調光時，照 `.claude/skills/gemini-photo-edit/SKILL.md` 做（用 `scripts/gemini_edit.py`）：原圖留在 Drive 的 `materials/`，加工結果經我確認才放進 Drive 的 `photos/`。Python 環境是專案根目錄的 `.venv/`（不進 git，依 `scripts/requirements.txt` 建立）
 
 ### `output/slides/`
 

@@ -5,6 +5,8 @@ description: 用 Gemini（Nano Banana）加工 output/posts/ 的照片：去除�
 
 # 照片加工（Gemini）
 
+媒體放在 Google Drive，不在 repo 裡。下面的 `photos/`、`materials/` 都指 `~/Library/CloudStorage/GoogleDrive-*/My Drive/2026_kotoba_farm/posts/<主題>/` 底下的資料夾（簡稱 `$MEDIA`）；腳本的 `<入力>`、`<出力>` 直接給 Drive 的完整路徑（路徑含空白要加引號）。
+
 腳本：`scripts/gemini_edit.py`（用 `.venv/bin/python` 執行；沒有 `.venv` 時先 `python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt`）。
 
 適用範圍只有**去路人**和**調光**。改菜色、招牌／菜單上的字、人物的臉都不交給 AI。簡單的裁切、亮度調整用 Pillow 就好，不必送 AI。
