@@ -147,6 +147,7 @@
 - 不是筆記，**不進複習題庫**
 - 資料夾與檔案格式以 `output/posts/.claude/skills/posts-format/SKILL.md` 為準，新增、改名、檢查時照那份做，規則不在這裡重複
 - **媒體（圖片、影片）不進 repo**，放在 Google Drive：`~/Library/CloudStorage/GoogleDrive-*/My Drive/2026_kotoba_farm/posts/<主題資料夾>/{photos,materials}/`（資料夾名與 repo 的主題資料夾相同）。repo 只留文字；`output/posts/*/photos/`、`materials/` 已在 `.gitignore`。md 裡的 `🖼️ 図N：…(`檔名`)` 只寫檔名，去 Drive 對應主題的 `photos/` 找
+- 主題資料夾與 Drive 資料夾的對應表（含連結）在 `output/posts/media.md`，新增或改名主題時要一起更新
 - **不用本機掛載，用 Google Drive MCP 找圖**：根資料夾 `2026_kotoba_farm`（ID `1RXuaeA1I2r-Jz5upu_9WVq0wBkFHaM6K`）。先 `search_files` 查 `title = '<主題資料夾名>' and mimeType = 'application/vnd.google-apps.folder'` 取得該主題的 ID，再用 `'<ID>' in ancestors` 或 `parentId` 列出底下的 `photos`／`materials` 與檔案；內容用 `read_file_content`（可讀圖片）。這個連接器只能讀自己建立以外的檔案，不能改名、搬移、刪除（`canEdit` 為 false），要改請使用者在 Drive 操作
 - 照片要去路人或調光時，照 `.claude/skills/gemini-photo-edit/SKILL.md` 做（用 `scripts/gemini_edit.py`）：原圖留在 Drive 的 `materials/`，加工結果經我確認才放進 Drive 的 `photos/`。Python 環境是專案根目錄的 `.venv/`（不進 git，依 `scripts/requirements.txt` 建立）
 

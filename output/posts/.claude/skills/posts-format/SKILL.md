@@ -35,6 +35,7 @@ posts/
 
 - repo 的 `.gitignore` 排除 `output/posts/*/photos/`、`output/posts/*/materials/`，不要在 repo 裡建這兩個資料夾來放檔案
 - 新增主題時，Drive 端用同名資料夾建立；改主題資料夾名時，Drive 端也要同步改名
+- 對應表放在 `output/posts/media.md`（主題資料夾 ↔ Drive 連結）；新增、改名主題時一起更新
 
 - 資料夾名稱格式：`YYYYMMDD_english-slug`，例：`20261016_terrazzo-floor`、`20261101_kaohsiung-trip`
   - slug 用意思通的英文，小寫、單字間用連字號；外來語還原成英文（テラゾー → terrazzo）
