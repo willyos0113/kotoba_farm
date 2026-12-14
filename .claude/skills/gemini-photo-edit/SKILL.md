@@ -5,7 +5,7 @@ description: 用 Gemini（Nano Banana）加工 output/posts/ 的照片：去除�
 
 # 照片加工（Gemini）
 
-媒體放在 Google Drive（`My Drive/2026_kotoba_farm/posts/<主題>/{photos,materials}/`），不在 repo 裡，也不依賴本機的 Drive 掛載。流程是：用 Drive MCP 把原圖拉到本機暫存區 → 加工 → 使用者確認後自己傳回 Drive。
+媒體放在 Google Drive（`My Drive/kotoba_farm_media/posts/<主題>/{photos,materials}/`），不在 repo 裡，也不依賴本機的 Drive 掛載。流程是：用 Drive MCP 把原圖拉到本機暫存區 → 加工 → 使用者確認後自己傳回 Drive。
 
 - 本機暫存區：`tmp/photo-edit/<主題>/`（`tmp/` 已在 `.gitignore`）。下面流程裡的 `photos/`、`materials/` 在本機都指這裡的同名子資料夾，Drive 端的位置由 `output/posts/media.md` 查。
 - **Drive MCP 只能讀**（`canEdit` 為 false，不能改名、搬移、覆蓋），加工結果要由使用者在 Drive 上傳。

@@ -2,7 +2,7 @@
 
 <!-- 画像と素材はrepoに入れず、Google Driveに置く。このファイルは主題フォルダとDriveフォルダの対応表。主題を追加・改名したら、ここも更新する -->
 
-Drive上のルート：`My Drive/2026_kotoba_farm/posts/`（[開く](https://drive.google.com/drive/folders/1eckFBEb5RmxCzhclOER5S61vlWBkJnd0)）
+Drive上のルート：`My Drive/kotoba_farm_media/posts/`（[開く](https://drive.google.com/drive/folders/1eckFBEb5RmxCzhclOER5S61vlWBkJnd0)）
 
 | 主題フォルダ                           | photos（完成画像）                                                               | materials（原図・加工前）                                                        |
 | -------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |

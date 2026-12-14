@@ -62,7 +62,7 @@ review/mistakes.md 累積後，Claude 會點出個人 pattern，回頭影響之�
 
 ### 輸出：寫 posts 並請 Claude 添削
 
-1. 在 `output/posts/` 開新主題資料夾（`YYYYMMDD_english-slug`），先寫 `plan.md` 企画，再寫成品（`discord.md`、`copy.md` 等），照片與素材放 Google Drive（`2026_kotoba_farm/posts/<主題>/photos|materials`），不進 repo，對應連結記在 `output/posts/media.md`。格式規則在 `output/posts/.claude/skills/posts-format/SKILL.md`，編輯 posts 時 Claude 會照這份做。
+1. 在 `output/posts/` 開新主題資料夾（`YYYYMMDD_english-slug`），先寫 `plan.md` 企画，再寫成品（`discord.md`、`copy.md` 等），照片與素材放 Google Drive（`kotoba_farm_media/posts/<主題>/photos|materials`），不進 repo，對應連結記在 `output/posts/media.md`。格式規則在 `output/posts/.claude/skills/posts-format/SKILL.md`，編輯 posts 時 Claude 會照這份做。
 2. 把自己寫的日文貼給 Claude，說「幫我改」。它針對「自然度」回饋，不只是文法對不對：文法正確但日本人不會這樣講的，會指出為什麼不自然，每個地方給 2–3 個替代說法。
 3. 有 pattern 價值的錯誤（助詞、語域混用、直譯腔、自他動詞等）會自動記進 `review/mistakes.md`，同類型累加次數；累積到一定量，Claude 會主動指出你個人的弱點。想主動看的話，說「看一下我的 mistakes」就行。
 
