@@ -5,7 +5,10 @@ description: 用 Gemini（Nano Banana）加工 output/posts/ 的照片：去除�
 
 # 照片加工（Gemini）
 
-媒體放在 Google Drive，不在 repo 裡。下面的 `photos/`、`materials/` 都指 `~/Library/CloudStorage/GoogleDrive-*/My Drive/2026_kotoba_farm/posts/<主題>/` 底下的資料夾（簡稱 `$MEDIA`）；腳本的 `<入力>`、`<出力>` 直接給 Drive 的完整路徑（路徑含空白要加引號）。
+媒體放在 Google Drive（`My Drive/2026_kotoba_farm/posts/<主題>/{photos,materials}/`），不在 repo 裡，也不依賴本機的 Drive 掛載。流程是：用 Drive MCP 把原圖拉到本機暫存區 → 加工 → 使用者確認後自己傳回 Drive。
+
+- 本機暫存區：`tmp/photo-edit/<主題>/`（`tmp/` 已在 `.gitignore`）。下面流程裡的 `photos/`、`materials/` 在本機都指這裡的同名子資料夾，Drive 端的位置由 `output/posts/media.md` 查。
+- **Drive MCP 只能讀**（`canEdit` 為 false，不能改名、搬移、覆蓋），加工結果要由使用者在 Drive 上傳。
 
 腳本：`scripts/gemini_edit.py`（用 `.venv/bin/python` 執行；沒有 `.venv` 時先 `python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt`）。
 
@@ -13,7 +16,9 @@ description: 用 Gemini（Nano Banana）加工 output/posts/ 的照片：去除�
 
 ## 流程
 
-1. **原圖先留著**：把要加工的圖放在該主題的 `materials/`（已經在 `photos/` 的用 `cp` 複製過去，不要移動），檔名維持 `NN名稱.副檔名`。
+1. **把原圖拉到本機**：用 Drive MCP 的 `search_files` 找到檔案 ID（主題資料夾對應見 `output/posts/media.md`），`download_file_content` 取得 base64，解碼存成 `tmp/photo-edit/<主題>/materials/NN名稱.副檔名`（檔名維持 Drive 上的原名）。
+   - 圖片動輒數 MB，base64 會經過我的 context，可能過大或被截斷。如果 MCP 拉不下來，就請使用者從 Drive 網頁下載，放進 `tmp/photo-edit/<主題>/materials/`。
+   - Drive 上的原圖不動，這份本機複本就是「原圖留著」。
 2. **加工**，輸出到 `materials/`，檔名加英文後綴：`_nopeople`（去路人）、`_relit`（調光），兩者都做就 `_nopeople_relit`。例：`01ノッチ店内_nopeople.jpeg`
    ```
    .venv/bin/python scripts/gemini_edit.py <入力> <出力> --preset remove-people
@@ -24,7 +29,7 @@ description: 用 Gemini（Nano Banana）加工 output/posts/ 的照片：去除�
    - 輸出的副檔名要和原檔一致（`.jpg`／`.jpeg`），腳本會自動轉檔，不用 PNG。
    - 腳本不會覆蓋輸入；輸出已存在時要加 `--force`。
 3. **請使用者並排檢查**原圖和結果（改到不該改的地方就重跑或放棄）。我只能先描述看到的差異，不能代替使用者判斷有沒有被改壞。
-4. 使用者確認後，才複製到 `photos/NN名稱.副檔名`（沿用 posts-format 的命名，不含後綴）。
+4. 使用者確認後，才複製到本機 `photos/NN名稱.副檔名`（沿用 posts-format 的命名，不含後綴），並請使用者把它和需要留存的 `materials/` 加工檔上傳到 Drive 對應主題資料夾。上傳完成前，本機 `tmp/` 不要清掉。
 5. 在該主題 `plan.md` 的 `## 画像リスト` 備考寫：`materials/○○ を Gemini で編集（通行人除去／調光）。指示：…`。
 
 ## 注意

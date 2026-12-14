@@ -27,7 +27,7 @@ posts/
 媒體不進 repo，放 Google Drive，路徑與主題資料夾一一對應：
 
 ```
-~/Library/CloudStorage/GoogleDrive-*/My Drive/2026_kotoba_farm/posts/
+My Drive/2026_kotoba_farm/posts/
   YYYYMMDD_主題/
     photos/          # 這個主題要用的完成圖片，編號從 01 開始
     materials/       # 拍攝時的原圖、加工前的材料（需要加工時才有，不放進成品）
