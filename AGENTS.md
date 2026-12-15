@@ -91,7 +91,7 @@
 │   ├── posts/         # 我發出去的貼文（企画、文案；照片與素材在 Google Drive，不進 repo）
 │   │   ├── media.md   # 主題資料夾 ↔ Drive 資料夾的對應表（含連結）
 │   │   └── YYYYMMDD_主題/
-│   └── slides/        # 簡報大綱（epNN_主題.md）；irodori_textbook/ 放教材 PDF，只留本機（.gitignore）
+│   └── slides/        # 簡報大綱（epNN_主題.md）；references.md 記參考教材（いろどり）的官方網址，不存 PDF
 └── review/            # 複習與回饋：AI 追加的紀錄
     ├── review-log.md  # 複習紀錄（AI 在複習後追加）
     └── mistakes.md    # 錯誤日誌（AI 在改句後追加）

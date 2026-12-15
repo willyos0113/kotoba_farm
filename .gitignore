@@ -37,7 +37,7 @@ __pycache__/
 .venv/
 venv/
 
-# irodori textbook PDFs (Japan Foundation material, keep local only)
+# irodori textbook PDFs: not stored locally anymore (see output/slides/references.md); ignored just in case
 output/slides/irodori_textbook/
 
 # Post media lives in Google Drive (kotoba_farm_media/posts/<topic>/{photos,materials})
