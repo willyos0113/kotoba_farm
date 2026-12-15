@@ -43,6 +43,22 @@ review/mistakes.md 累積後，Claude 會點出個人 pattern，回頭影響之�
 | `review/mistakes.md`   | Claude 改句後追加 | 點出個人 pattern 時  | 我的弱點清單               |
 | `input/patterns.md`    | Claude 講解後整理 | 造句、講故事時回頭查 | 可重複使用的文型與助詞對照 |
 | `output/posts/`        | 我寫、Claude 添削 | 不進題庫             | 實戰輸出                   |
+| `output/slides/`       | 我與 Claude 一起寫 | 不進題庫            | 日文課的簡報大綱，對應 artifacts 簡報 |
+
+### 資料放在哪裡、連到哪些外部服務
+
+repo 只放**文字**。圖片、簡報、教材這些東西放在別處，用對照表連回來：
+
+| 東西 | 放在哪裡 | repo 裡的對照 | 備註 |
+| --- | --- | --- | --- |
+| 筆記、企画、文案、簡報大綱 | 這個 repo（GitHub） | — | 文字檔，進 git |
+| 貼文的照片與素材 | Google Drive：`My Drive/日本語学習/kotoba_farm_media/posts/<主題>/{photos,materials}/` | `output/posts/media.md` | Claude 透過 Drive 連接器讀取；連接器只能改它自己建立的檔案，所以上傳與改名由我在 Drive 操作 |
+| 簡報本體 | claude.ai artifacts（類型 `Slides`） | `output/slides/artifacts.md` | 一個大綱檔對應一份簡報；連結只有我登入才打得開 |
+| 日文課的參考教材 | 國際交流基金「いろどり」官方網站 | `output/slides/references.md` | 不存 PDF，直接引用網址 |
+| 照片加工（去路人、調光） | 本機腳本 `scripts/gemini_edit.py` → Gemini API | `.claude/skills/gemini-photo-edit/SKILL.md` | **照片會上傳到 Gemini API**；需要自己設 `GEMINI_API_KEY` |
+| 只放本機、不進 git | `input/instagram/dm.md`、`.venv/`、`tmp/` | `.gitignore` | 重新 clone 不會帶回來，要自己備份 |
+
+Drive 連接器是我環境裡的 claude.ai Google Drive 連接器，repo 本身沒有設定它；換機器或新環境時，要先確認它已連上。
 
 實際的 AI 互動規則寫在 [`AGENTS.md`](./AGENTS.md)（唯一規則來源，`CLAUDE.md` 只匯入它）。
 
@@ -106,7 +122,9 @@ review/mistakes.md 累積後，Claude 會點出個人 pattern，回頭影響之�
 ├── CLAUDE.md          # 匯入 AGENTS.md（給 Claude Code 用）
 ├── README.md          # 這份文件
 ├── emoji.md           # 表情符號複製用的參考連結
-├── scripts/           # 小工具（gemini_edit.py：用 Gemini 加工照片）
+├── .claude/skills/    # 專案內的 Claude 技能
+│   └── gemini-photo-edit/   # 用 Gemini 去路人、調光的流程
+├── scripts/           # 小工具（gemini_edit.py：用 Gemini 加工照片；requirements.txt）
 ├── input/             # 輸入：看 drama／anime 等記下來的素材
 │   ├── drama/         # 日劇、綜藝的台詞筆記
 │   │   └── <年季>_<作品名>.md   # 例：2026夏_さよならノワール.md
@@ -121,9 +139,14 @@ review/mistakes.md 累積後，Claude 會點出個人 pattern，回頭影響之�
 │   └── patterns.md    # 從輸入素材萃取出的文型與助詞講解（不當題庫）
 ├── output/            # 輸出：我自己寫、發出去的東西
 │   ├── posts/         # 我發出去的貼文（企画、文案；照片與素材在 Google Drive）
+│   │   ├── .claude/skills/posts-format/   # posts 的資料夾與檔案格式規範
 │   │   ├── media.md   # 主題資料夾 ↔ Drive 資料夾的對應表
 │   │   └── YYYYMMDD_主題/
-│   └── slides/        # 簡報大綱（epNN_主題.md）；references.md 記參考教材的官方網址；artifacts.md 記簡報對照
+│   └── slides/        # 上課簡報的大綱
+│       ├── .claude/skills/slides-format/  # 大綱格式，以及和 artifacts 簡報的對應規則
+│       ├── epNN_主題.md   # 一集一個大綱
+│       ├── references.md  # 參考教材（いろどり）的官方網址，不存 PDF
+│       └── artifacts.md   # 大綱 ↔ artifacts 簡報的對照表
 └── review/            # 複習與回饋：AI 追加的紀錄
     ├── review-log.md  # 複習紀錄
     └── mistakes.md    # 錯誤日誌
@@ -133,3 +156,5 @@ review/mistakes.md 累積後，Claude 會點出個人 pattern，回頭影響之�
 
 - `input/instagram/dm.md` 是別人的私訊，只放本機（已在 `.gitignore`），不會被當題庫，也不要 commit。
 - `output/` 底下的內容是我發出去的成品，不進題庫。
+- 圖片不進 repo，放在 Google Drive，見上面的「資料放在哪裡」；`output/posts/*/photos/`、`materials/` 已在 `.gitignore`。
+- 用 Gemini 加工照片前，記得照片會上傳到外部服務，詳見 `.claude/skills/gemini-photo-edit/SKILL.md`。
