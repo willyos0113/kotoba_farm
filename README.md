@@ -123,7 +123,7 @@ review/mistakes.md 累積後，Claude 會點出個人 pattern，回頭影響之�
 │   ├── posts/         # 我發出去的貼文（企画、文案；照片與素材在 Google Drive）
 │   │   ├── media.md   # 主題資料夾 ↔ Drive 資料夾的對應表
 │   │   └── YYYYMMDD_主題/
-│   └── slides/        # 簡報大綱（epNN_主題.md）；references.md 記參考教材的官方網址
+│   └── slides/        # 簡報大綱（epNN_主題.md）；references.md 記參考教材的官方網址；artifacts.md 記簡報對照
 └── review/            # 複習與回饋：AI 追加的紀錄
     ├── review-log.md  # 複習紀錄
     └── mistakes.md    # 錯誤日誌

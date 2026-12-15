@@ -11,6 +11,7 @@ description: 統一 slides/ 下的簡報大綱格式，以及大綱和 artifacts
 slides/
   epNN_主題.md         # 一集一個大綱檔
   references.md        # 參考教材的來源（官方網址），不存 PDF
+  artifacts.md         # 大綱檔 ↔ artifacts 簡報的對照表（標題、slug、連結）
 ```
 
 - 檔名格式 `epNN_主題.md`：`ep` 加兩位數編號，從 `00` 開始，例：`ep00_從0開始的日文學習.md`、`ep01_第一堂聽說課體驗.md`
@@ -56,7 +57,8 @@ slides/
 
 ## 和 artifacts 簡報的對應
 
-- 一個大綱檔對應一份 Slides 簡報，用標題找（`list_artifacts`），不要另外新建重複的
+- 簡報是 claude.ai 的 artifacts（類型 `Slides`），不是 Google Slides。一個大綱檔對應一份簡報，對照表在 `artifacts.md`（含 slug 與連結）；也可以用標題搜尋（`list_artifacts`）。不要另外新建重複的
+- 新增簡報、改標題時，同步更新 `artifacts.md`
 - 簡報標題和大綱 H1 相同（`epNN | 主題`），封面也要看得到 `epNN`
 - 以大綱為準。更新前先讀簡報目前的內容，使用者手動改過的地方要保留
 - 放不下的細節寫在講者備忘稿，並告訴使用者哪些內容沒有顯示在投影片上

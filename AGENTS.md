@@ -91,7 +91,7 @@
 │   ├── posts/         # 我發出去的貼文（企画、文案；照片與素材在 Google Drive，不進 repo）
 │   │   ├── media.md   # 主題資料夾 ↔ Drive 資料夾的對應表（含連結）
 │   │   └── YYYYMMDD_主題/
-│   └── slides/        # 簡報大綱（epNN_主題.md）；references.md 記參考教材（いろどり）的官方網址，不存 PDF
+│   └── slides/        # 簡報大綱（epNN_主題.md）；references.md 記參考教材（いろどり）的官方網址，不存 PDF；artifacts.md 記簡報（artifacts）的對照
 └── review/            # 複習與回饋：AI 追加的紀錄
     ├── review-log.md  # 複習紀錄（AI 在複習後追加）
     └── mistakes.md    # 錯誤日誌（AI 在改句後追加）
@@ -149,7 +149,10 @@
 - 資料夾與檔案格式以 `output/posts/.claude/skills/posts-format/SKILL.md` 為準，新增、改名、檢查時照那份做，規則不在這裡重複
 - **媒體（圖片、影片）不進 repo**，放在 Google Drive：`My Drive/日本語学習/kotoba_farm_media/posts/<主題資料夾>/{photos,materials}/`（資料夾名與 repo 的主題資料夾相同）。repo 只留文字；`output/posts/*/photos/`、`materials/` 已在 `.gitignore`。md 裡的 `🖼️ 図N：…(`檔名`)` 只寫檔名，去 Drive 對應主題的 `photos/` 找
 - 主題資料夾與 Drive 資料夾的對應表（含連結）在 `output/posts/media.md`，新增或改名主題時要一起更新
-- **不用本機掛載，用 Google Drive MCP 找圖**：資料夾 `kotoba_farm_media`（ID `1RXuaeA1I2r-Jz5upu_9WVq0wBkFHaM6K`）。先 `search_files` 查 `title = '<主題資料夾名>' and mimeType = 'application/vnd.google-apps.folder'` 取得該主題的 ID，再用 `'<ID>' in ancestors` 或 `parentId` 列出底下的 `photos`／`materials` 與檔案；內容用 `read_file_content`（可讀圖片）。這個連接器只能讀自己建立以外的檔案，不能改名、搬移、刪除（`canEdit` 為 false），要改請使用者在 Drive 操作
+- **不用本機掛載，用 Google Drive 連接器（MCP）找圖**。這個連接器是使用者環境裡的 claude.ai Google Drive 連接器，repo 沒有設定它，沒連上時請使用者先連接。資料夾 `kotoba_farm_media` 的 ID 是 `1RXuaeA1I2r-Jz5upu_9WVq0wBkFHaM6K`。
+  - 找主題：`search_files` 查 `'1RXuaeA1I2r-Jz5upu_9WVq0wBkFHaM6K' in ancestors and title = '<主題資料夾名>' and mimeType = 'application/vnd.google-apps.folder'`（一定要限定在這個資料夾底下，避免搜到 Drive 其他地方的同名資料夾）。再用 `parentId = '<ID>'` 列出底下的 `photos`／`materials` 與檔案。
+  - 讀內容：`read_file_content` 對圖片只回傳辨識出的文字和標籤，**不是圖片本身**，只能用來確認檔案大致是什麼。要實際看圖或加工，用 `download_file_content` 存到本機，步驟見 `.claude/skills/gemini-photo-edit/SKILL.md`。
+  - 權限：連接器可以讀所有檔案，但改名、搬移、刪除、覆蓋只能對連接器自己建立的檔案。Drive 上的照片是使用者自己上傳的（`canEdit` 為 false），所以要改請使用者在 Drive 操作。
 - 照片要去路人或調光時，照 `.claude/skills/gemini-photo-edit/SKILL.md` 做（用 `scripts/gemini_edit.py`）：原圖留在 Drive 的 `materials/`，加工結果經我確認才放進 Drive 的 `photos/`。Python 環境是專案根目錄的 `.venv/`（不進 git，依 `scripts/requirements.txt` 建立）
 
 ### `output/slides/`
