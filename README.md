@@ -141,6 +141,7 @@ Drive 連接器是我環境裡的 claude.ai Google Drive 連接器，repo 本身
 │   ├── posts/         # 我發出去的貼文（企画、文案；照片與素材在 Google Drive）
 │   │   ├── .claude/skills/posts-format/   # posts 的資料夾與檔案格式規範
 │   │   ├── media.md   # 主題資料夾 ↔ Drive 資料夾的對應表
+│   │   ├── ideas.md   # 投稿的ネタ帳：收集題材候補（不當題庫）
 │   │   └── YYYYMMDD_主題/
 │   └── slides/        # 上課簡報的大綱
 │       ├── .claude/skills/slides-format/  # 大綱格式，以及和 artifacts 簡報的對應規則

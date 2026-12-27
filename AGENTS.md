@@ -91,6 +91,7 @@
 ├── output/            # 輸出：我自己寫、發出去的東西，不是筆記，不當題庫
 │   ├── posts/         # 我發出去的貼文（企画、文案；照片與素材在 Google Drive，不進 repo）
 │   │   ├── media.md   # 主題資料夾 ↔ Drive 資料夾的對應表（含連結）
+│   │   ├── ideas.md   # 投稿的ネタ帳：收集題材候補（不當題庫）
 │   │   └── YYYYMMDD_主題/
 │   └── slides/        # 簡報大綱（epNN_主題.md）；references.md 記參考教材（いろどり）的官方網址，不存 PDF；artifacts.md 記簡報（artifacts）的對照
 └── review/            # 複習與回饋：AI 追加的紀錄
